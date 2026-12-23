@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עורך דפים</title>
+<link rel="stylesheet" href="/__pe/editor/editor.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-start">
+    <strong class="brand">עורך דפים</strong>
+    <span class="file" id="fileName"></span>
+  </div>
+  <div class="seg" role="group" aria-label="גודל תצוגה">
+    <button type="button" data-width="mobile" aria-pressed="true">מובייל</button>
+    <button type="button" data-width="desktop" aria-pressed="false">מחשב</button>
+  </div>
+  <div class="bar-mid">
+    <button type="button" class="icon" id="undoBtn" title="ביטול (Ctrl+Z)" disabled>↶</button>
+    <button type="button" class="icon" id="redoBtn" title="ביצוע חוזר (Ctrl+Y)" disabled>↷</button>
+    <span class="status" id="status">אין שינויים</span>
+  </div>
+  <div class="bar-end">
+    <button type="button" class="btn tour" id="tourBtn" aria-pressed="false" title="מדברים על הדף ונוגעים בנקודות. Claude מקבל כל נקודה עם מה שנאמר עליה">🎙️ סיור קולי</button>
+    <button type="button" class="btn pick" id="pickBtn" aria-pressed="false" title="מסמנים חלק בדף וכותבים עליו בקשה או הערה ל-Claude">🎯 סמן אזור</button>
+    <button type="button" class="btn" id="helpBtn" title="איך עורכים">?</button>
+    <button type="button" class="btn primary" id="saveBtn" title="שמירה (Ctrl+S)">שמור</button>
+    <button type="button" class="btn publish" id="publishBtn">פרסם</button>
+  </div>
+</header>
+
+<div class="banner" id="banner" hidden>
+  <span>Claude עדכן את הדף, ויש לך כאן שינויים שלא נשמרו. כדאי לטעון את הגרסה החדשה ולעשות שוב את השינוי הקטן שלך.</span>
+  <button type="button" class="btn" id="bannerReload">טען את הגרסה החדשה (השינויים שלי יימחקו)</button>
+  <button type="button" class="btn" id="bannerKeep">השאר את שלי</button>
+</div>
+
+<div class="donebar" id="doneBar" role="status" hidden>
+  <span>✓ Claude סיים את כל הבקשות. השינויים מסומנים בירוק בדף. אפשר לשלוח את הסבב הבא.</span>
+  <button type="button" class="btn" id="doneBarClose">סגור</button>
+</div>
+
+<div class="tourbar" id="tourBar" role="status" hidden>
+  <span class="dot"></span>
+  <b>מקליט</b>
+  <span id="tourCount">0 נגיעות</span>
+  <span class="live" id="tourLive">דבר על הדף, וגע בכל נקודה שאתה מדבר עליה</span>
+  <button type="button" class="btn" id="tourStop">⏹ סיימתי, תראה לי</button>
+</div>
+
+<main class="stage mobile" id="stage"></main>
+
+<details class="queue" id="queue" hidden>
+  <summary>בקשות ל-Claude · <span id="queueCount"></span></summary>
+  <p class="q-tip">אפשר לשלוח כמה בקשות ברצף. כל שינוי שמגיע מסומן בירוק בדף.</p>
+  <ul id="queueList"></ul>
+</details>
+
+<dialog class="dlg" id="askDlg">
+  <form method="dialog">
+    <h2 id="askTitle">בקשה מ-Claude</h2>
+    <p class="ctx" id="askCtx"></p>
+    <textarea id="askText" rows="5" placeholder="למשל: תוסיף כאן בלוק של 3 עדויות קצרות, באותו עיצוב כמו הבלוק של חן"></textarea>
+    <div class="row">
+      <button type="button" class="btn mic" id="micBtn">🎙️ הקלט</button>
+      <button type="submit" class="btn primary" value="send" id="askSend">שלח ל-Claude</button>
+      <button type="submit" class="btn" value="cancel" formnovalidate>ביטול</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dlg wide" id="tourDlg">
+  <form method="dialog">
+    <h2>הסיור הקולי: מה Claude יקבל</h2>
+    <p class="ctx">כל נקודה שנגעת בה, עם מה שאמרת עליה. אפשר לתקן מילה שהתמלול פספס, או למחוק נקודה. Claude מקבל גם את כל התמלול לפי הסדר, כך שהוא יבין גם אם משפט נשפך לנקודה הבאה.</p>
+    <ol class="tourlist" id="tourList"></ol>
+    <label class="tgen">הערות כלליות על הדף (מה שנאמר לפני הנגיעה הראשונה)
+      <textarea id="tourGeneral" rows="2"></textarea>
+    </label>
+    <div class="row">
+      <button type="submit" class="btn primary" value="send">שלח ל-Claude</button>
+      <button type="submit" class="btn" value="more">המשך להקליט</button>
+      <button type="submit" class="btn" value="discard" formnovalidate>מחק את הסיור</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dlg" id="pubDlg">
+  <h2>פרסום הדף</h2>
+  <p id="pubTarget"></p>
+  <pre class="log" id="pubLog" hidden></pre>
+  <div id="pubResult"></div>
+  <div class="row" id="pubActions"></div>
+</dialog>
+
+<dialog class="dlg" id="helpDlg">
+  <form method="dialog">
+    <h2>איך עורכים</h2>
+    <ul class="help">
+      <li><b>טקסט:</b> לוחצים על כל טקסט ומקלידים. <kbd>Esc</kbd> או לחיצה בחוץ מסיימים.</li>
+      <li><b>הדגשה, קו תחתון ומרקר:</b> מסמנים מילים ולוחצים <b>B</b>, <u>U</u> או 🖍 בסרגל שמעל הטקסט (<kbd>Ctrl+B</kbd> / <kbd>Ctrl+U</kbd>).</li>
+      <li><b>בלוק:</b> מעבירים את העכבר על בלוק, ומופיע סרגל כהה לשכפול, הזזה, מחיקה ובקשה מ-Claude.</li>
+      <li><b>פריט:</b> שאלה, עדות, שורה ברשימה או פסקה מקבלים סרגל כתום קטן משלהם.</li>
+      <li><b>תמונה:</b> לוחצים על התמונה להחלפה, או גוררים עליה קובץ. בריחוף מופיע גם <b>🗑 הסר</b>.</li>
+      <li><b>🎯 סמן אזור:</b> לוחצים על הכפתור למעלה, ואז על כל חלק בדף. "⬆ אזור גדול יותר" מרחיב את הסימון, ו"✨ כתוב בקשה" שולח ל-Claude הערה על בדיוק המקום הזה.</li>
+      <li><b>🎙️ סיור קולי:</b> לוחצים, מדברים על הדף ברצף, ונוגעים בכל נקודה שמדברים עליה (כל נגיעה מקבלת סיכה אדומה ממוספרת). "סיימתי" מראה מה נאמר על כל נקודה, ו"שלח ל-Claude" שולח הכל כבקשה אחת.</li>
+      <li><b>בלוק חדש:</b> הכפתור הכחול "+ בלוק חדש כאן" מתחת לכל בלוק שולח בקשה ל-Claude.</li>
+      <li><b>ביטול:</b> <kbd>Ctrl+Z</kbd>. <b>שמירה:</b> <kbd>Ctrl+S</kbd>. כל שמירה היא נקודת שחזור.</li>
+    </ul>
+    <div class="row"><button type="submit" class="btn primary">הבנתי</button></div>
+  </form>
+</dialog>
+
+<input type="file" id="fileInput" accept="image/*" hidden>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script type="module" src="/__pe/editor/js/app.js"></script>
+<script type="module" src="/__pe/editor/js/dictate.js"></script>
+</body>
+</html>

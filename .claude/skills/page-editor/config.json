@@ -1,0 +1,6 @@
+{
+  "portBase": 4317,
+  "maxBackups": 30,
+  "qaDir": "",
+  "qaScript": ""
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>הדרכת וידאו חדשה: הריון כנגד כל הסיכויים | FEMMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&amp;family=Gveret+Levin&amp;display=swap" rel="stylesheet">
+<!--
+  דף 1 במשפך ה-VSL של FEMMA (הרשמה להדרכה).
+  הקופי: הטאב "פגישה 4 - 10.12" במסמך המשותף, בלי שינוי.
+  לשנות צבעים: המשתנים ב-:root. לחבר את הטופס לרב מסר: ראו FORM_ENDPOINT בסקריפט למטה.
+-->
+<style>
+:root{
+  /* הפלטה של FEMMA (מהאתר femmaclinic.co.il) */
+  --teal:#07363C;      /* פטרול: טקסט, תגית, כרטיס הטופס */
+  --peach:#E4C19D;     /* אפרסק: על רקע כהה */
+  --peach-soft:#F1D8BE;
+  --gold:#9A7249;      /* אפרסק-ברונזה: כותרת זהובה על רקע בהיר */
+  --cream:#FDFDFA;     /* רקע */
+  --ink:#07363C;       /* טקסט */
+  --soft:#3d5a5d;
+  --card:#07363C;      /* כרטיס הטופס */
+  --cta:#7DAC6C;       /* כפתור השליחה */
+  --cta-hover:#73A063;
+  --font:'Assistant',system-ui,sans-serif;
+  --hand:'Gveret Levin','Assistant',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--font);color:var(--ink);background:var(--cream);line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:820px;margin:0 auto;padding:0 20px;text-align:center}
+
+/* ---------- HERO: טקסטורת צבעי מים + קשת לבנה בתחתית ---------- */
+.hero{position:relative;overflow:hidden;background:#fdfaf5 url("img/hero-bg.webp") center/cover no-repeat;padding:18px 0 120px}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-2px;height:120px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
+.callout{font-weight:800;font-size:18px;line-height:1.35;margin-bottom:14px}
+.badge{display:inline-block;background:var(--teal);color:var(--peach);font-weight:800;font-size:28px;line-height:1.2;padding:4px 14px;border-radius:10px;margin:4px 0 6px}
+.gold-h1{color:var(--gold);font-weight:800;font-size:75px;line-height:1.1;margin:6px 0 18px}
+.quote{font-weight:400;font-size:33px;line-height:1.4;color:var(--ink)}
+.quote b{font-weight:800}
+
+/* ---------- המדיה ---------- */
+.media-sec{position:relative;z-index:2;margin-top:-70px}
+.media{width:100%;max-width:600px;margin:0 auto;aspect-ratio:16/9;background:#1c1c1c;border-radius:22px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph{border:2px dashed #d9b893;background:repeating-linear-gradient(45deg,#fbf3ea,#fbf3ea 12px,#f5e6d6 12px,#f5e6d6 24px);color:#7a5a38;font-weight:700;font-size:17px;padding:16px;text-align:center;line-height:1.4}
+
+/* ---------- 8 הדקות + שורת כתב היד ---------- */
+.sub{font-weight:400;font-size:33px;line-height:1.3;margin:46px 0 18px}
+.sub b{font-weight:800}
+.sub u{text-decoration-thickness:2px;text-underline-offset:5px}
+.hand{font-family:var(--hand);font-size:24px;line-height:1.35;font-style:italic;margin-bottom:28px}
+.hand .star{color:#C8372D;font-size:.75em;vertical-align:.35em;font-style:normal}
+.callout .hl{font-weight:900;font-size:1.15em;color:var(--gold)}
+.callout .soft-q{font-weight:400;font-style:italic}
+.btn .arr{display:inline-block;margin-inline-start:4px}
+.btn .btn-sub{display:block;font-size:.62em;font-weight:600;opacity:.92;margin-top:2px}
+
+/* ---------- כרטיס הטופס: שחור, מסגרת מקווקוות זהב ---------- */
+.form-card{position:relative;max-width:705px;margin:0 auto 40px;background:var(--card);border-radius:34px;padding:62px 70px 40px}
+.form-card::before{content:"";position:absolute;inset:9px;border:3px dashed var(--peach);border-radius:28px;pointer-events:none}
+.form-title{color:#FFF8F0;font-weight:800;font-size:30px;line-height:1.15;margin-bottom:22px}
+.arrow{width:120px;height:140px;margin:0 auto 18px;color:var(--peach)}
+.field{width:100%;font-family:var(--font);font-size:19px;padding:16px 18px;border:2px solid #d8d8d8;border-radius:12px;background:#fff;color:#07363C;text-align:right;outline:none}
+.field:focus{border-color:var(--peach)}
+.consent{display:flex;gap:10px;align-items:flex-start;justify-content:center;color:var(--peach-soft);font-size:14px;font-weight:600;margin:14px 0 0;text-align:right}
+.consent input{width:18px;height:18px;flex:0 0 18px;margin-top:1px;accent-color:var(--peach)}
+.btn{display:block;width:100%;min-height:56px;margin:16px 0 18px;background:var(--cta);border:2px solid var(--cta);border-radius:12px;color:#fff;font-family:var(--font);font-weight:800;font-size:28px;padding:12px;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--cta-hover)}
+.err{color:#ffb4a8;font-size:15px;font-weight:600;min-height:20px}
+
+/* ---------- פוטר ---------- */
+footer{padding:30px 0 40px;text-align:center}
+footer img{width:170px;margin:0 auto 34px}
+footer p{font-size:14px;color:var(--soft)}
+
+@media (max-width:767px){
+  .hero{padding:14px 0 90px}
+  .hero::after{height:70px}
+  .callout{font-size:16px}
+  .badge{font-size:20px}
+  .gold-h1{font-size:44px}
+  .quote{font-size:22px}
+  .media-sec{margin-top:-50px}
+  .sub{font-size:22px;margin-top:34px}
+  .hand{font-size:20px}
+  .form-card{padding:46px 26px 28px;border-radius:26px}
+  .form-card::before{inset:7px;border-radius:20px}
+  .form-title{font-size:23px}
+  .arrow{width:90px;height:105px}
+  .btn{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="callout">לנשים עם <b class="hl">אתגרי פוריות</b><br>לפני עוד החזרה, עם אבחנה של <i class="soft-q">"בלתי מוסברים"</i>,<br>או אחרי חודשים ושנים של אכזבות<br> שמרגישות שהגוף שלהן פשוט תקוע:</p>
+    <p class="badge">הדרכת וידאו חדשה חושפת:</p>
+    <h1 class="gold-h1">הריון כנגד כל הסיכויים</h1>
+    <h2 class="quote">איך אישה שלא נקלטה מעולם בצורה ספונטנית<br> ועם תור קבוע לעוד החזרה של IVF <br><b>נכנסה להריון אחרי טיפול בטן אחד</b></h2>
+  </div>
+</header>
+
+<section class="media-sec">
+  <div class="wrap">
+    <!-- להחליף ב-<img src="img/shani.webp" alt="..."> כשהתמונה מוכנה -->
+    <div class="media ph">[ תמונה שלך, שלה ושל הילד/ה שלה]</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="sub">תני לי 8 דקות <u>ואני אגלה לך</u> איך <b>שני נכנסה להריון כנגד כל הסיכויים</b><br>כאשר הרפואה אמרה לה שאין סיכוי שזה יקרה <br>בשיטה ייחודית שהגיעה לארץ מספרד<br>וכבר עזרה <b>ליותר מ-920 נשים</b><br><b>להביא תינוקות לעולם</b></h2>
+    <p class="hand"><span class="star">*</span> שיטה שעבדה גם אצל נשים שניסו כבר דיקור,<br>תזונה, תוספים ועיסוי רחם…</p>
+
+    <div class="form-card" id="contact-form">
+      <p class="form-title">בשביל לקבל גישה להדרכה בחינם<br>מלאי את הטופס כאן למטה ותוך 17 שניות<br>תקבלי למייל לינק לצפייה ישירה</p>
+      <svg class="arrow" viewBox="0 0 120 140" fill="none" aria-hidden="true"><path d="M58 6c4 22-6 40-24 52-14 9-26 2-22-10 5-14 30-12 44 6 12 16 14 40 10 66" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path><path d="M42 112l24 20 22-28" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <form id="optin" novalidate="">
+        <input class="field" type="email" name="email" placeholder="המייל שלך?" autocomplete="email" required="" aria-label="המייל שלך">
+        <label class="consent"><input type="checkbox" name="consent" required=""> <span>אני מאשרת קבלת ההדרכה ועדכונים במייל *</span></label>
+        <button class="btn" type="submit">כן - שלחי לי את&nbsp;ההדרכה <span class="arr" dir="ltr">«</span><span class="btn-sub">(ללא עלות)</span></button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/logo.webp" alt="FEMMA">
+  <p>© כל הזכויות שמורות ל-FEMMA</p>
+</footer>
+
+<script>
+/* לחבר לרב מסר: להכניס כאן את כתובת הטופס (או להחליף את ה-fetch בקוד ההטמעה של הטופס). ריק = רק מעבר לדף 2. */
+var FORM_ENDPOINT = '';
+var NEXT_PAGE = 'vsl/';
+(function(){
+  var f=document.getElementById('optin'), err=document.getElementById('err');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=f.email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='צריך כתובת מייל תקינה';f.email.focus();return;}
+    if(!f.consent.checked){err.textContent='צריך לסמן את האישור';return;}
+    err.textContent='';
+    try{localStorage.setItem('femma_email',email);}catch(_){}
+    var go=function(){location.href=NEXT_PAGE;};
+    if(!FORM_ENDPOINT){go();return;}
+    fetch(FORM_ENDPOINT,{method:'POST',body:new FormData(f),mode:'no-cors'}).then(go,go);
+  });
+})();
+</script>
+
+
+</body></html>
